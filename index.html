@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naan by Class'Burger — Algiers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #060606;
+  --pink: #e91e8c;
+  --pink2: #ff4db2;
+  --pink-dim: rgba(233,30,140,0.15);
+  --white: #f8f4f0;
+  --gray: #111111;
+  --border: #1e1e1e;
+  --muted: #555;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--pink);z-index:9997;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:990;
+  padding:22px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .4s;
+}
+nav.stuck{
+  padding:14px 48px;
+  background:rgba(6,6,6,.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px;letter-spacing:3px;
+  color:var(--white);
+}
+.nav-logo span{color:var(--pink);}
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-links a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--pink);}
+.nav-cta{
+  background:var(--pink);color:#fff;
+  padding:10px 22px;border-radius:2px;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;font-weight:500;
+  transition:all .2s;
+}
+.nav-cta:hover{background:var(--pink2);color:#fff;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{width:24px;height:2px;background:var(--white);transition:all .3s;}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:0 48px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(233,30,140,.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(233,30,140,.06) 0%, transparent 60%);
+}
+.hero-grain{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  opacity:.4;pointer-events:none;
+}
+/* diagonal accent line */
+.hero-line{
+  position:absolute;
+  top:0;right:15%;
+  width:1px;height:100%;
+  background:linear-gradient(180deg,transparent,var(--pink),transparent);
+  opacity:.2;
+}
+.hero-line2{
+  position:absolute;
+  top:0;right:20%;
+  width:1px;height:100%;
+  background:linear-gradient(180deg,transparent,rgba(233,30,140,.4),transparent);
+  opacity:.1;
+  transform:skewX(-5deg);
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  max-width:780px;
+  opacity:0;transform:translateY(30px);
+  animation:heroIn 1s .2s ease forwards;
+}
+@keyframes heroIn{to{opacity:1;transform:translateY(0);}}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--pink);margin-bottom:28px;
+}
+.hero-tag::before{content:'';width:30px;height:1px;background:var(--pink);}
+
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(70px,12vw,160px);
+  line-height:.9;
+  letter-spacing:2px;
+}
+.hero-title .outline{
+  -webkit-text-stroke:1px var(--white);
+  color:transparent;
+}
+.hero-title .pink{color:var(--pink);}
+
+.hero-sub{
+  font-size:clamp(14px,2vw,18px);
+  color:var(--muted);
+  margin-top:24px;
+  max-width:420px;
+  line-height:1.7;
+  font-weight:300;
+}
+.hero-sub strong{color:var(--white);font-weight:400;}
+
+.hero-btns{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--pink);color:#fff;
+  padding:16px 36px;border-radius:2px;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  font-weight:600;text-decoration:none;cursor:pointer;
+  border:none;font-family:'DM Sans',sans-serif;
+  transition:all .25s;
+  position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.btn-primary:hover{background:var(--pink2);}
+.btn-primary:hover::after{opacity:1;}
+.btn-ghost{
+  background:transparent;color:var(--white);
+  padding:16px 36px;border-radius:2px;
+  border:1px solid var(--border);
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:all .25s;
+}
+.btn-ghost:hover{border-color:var(--pink);color:var(--pink);}
+
+/* floating badge */
+.hero-badge{
+  position:absolute;right:80px;top:50%;transform:translateY(-50%);
+  width:120px;height:120px;
+  border:1px solid var(--pink);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;
+  animation:rotateBadge 20s linear infinite;
+  opacity:0;animation:heroIn 1s .8s ease forwards, rotateBadge 20s 1s linear infinite;
+}
+@keyframes rotateBadge{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(360deg)}}
+.badge-inner{
+  position:absolute;
+  animation:rotateBadgeRev 20s 1s linear infinite;
+  text-align:center;
+}
+@keyframes rotateBadgeRev{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+.badge-inner span{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--pink);line-height:1.4;}
+.badge-inner strong{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);}
+
+/* SCROLL INDICATOR */
+.scroll-ind{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);
+  opacity:0;animation:heroIn 1s 1.2s ease forwards;
+}
+.scroll-line{width:1px;height:40px;background:linear-gradient(180deg,var(--pink),transparent);animation:scrollLine 1.5s infinite;}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* MARQUEE */
+.marquee-section{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:16px 0;
+  overflow:hidden;
+  background:var(--gray);
+}
+.marquee-track{
+  display:flex;gap:0;
+  animation:marquee 25s linear infinite;
+  white-space:nowrap;
+}
+.marquee-item{
+  padding:0 40px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;letter-spacing:3px;
+  color:var(--muted);flex-shrink:0;
+}
+.marquee-item.pink{color:var(--pink);}
+.marquee-item span{margin-right:40px;color:var(--pink);}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS COMMON */
+.section{
+  padding:100px 48px;
+  max-width:1200px;margin:0 auto;
+  opacity:0;transform:translateY(50px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.section.visible{opacity:1;transform:translateY(0);}
+
+.section-label{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--pink);margin-bottom:16px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';width:20px;height:1px;background:var(--pink);}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(36px,5vw,72px);
+  letter-spacing:2px;line-height:1;
+  margin-bottom:16px;
+}
+
+/* ABOUT */
+#about{padding-top:120px;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-visual{position:relative;}
+.about-img-box{
+  background:var(--gray);
+  border:1px solid var(--border);
+  border-radius:4px;
+  height:480px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.about-img-box::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center, rgba(233,30,140,.15), transparent 70%);
+}
+.about-logo-display{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:100px;color:var(--white);
+  letter-spacing:4px;position:relative;z-index:2;
+  text-shadow:0 0 60px rgba(233,30,140,.5);
+}
+.about-logo-sub{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  font-size:12px;letter-spacing:3px;color:var(--pink);text-transform:uppercase;
+  white-space:nowrap;
+}
+.pink-corner{
+  position:absolute;top:0;left:0;
+  width:60px;height:60px;
+  border-top:2px solid var(--pink);
+  border-left:2px solid var(--pink);
+}
+.pink-corner-br{
+  position:absolute;bottom:0;right:0;
+  width:60px;height:60px;
+  border-bottom:2px solid var(--pink);
+  border-right:2px solid var(--pink);
+}
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-top:24px;border-radius:4px;overflow:hidden;
+}
+.stat{
+  background:var(--black);
+  padding:24px;text-align:center;
+}
+.stat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:40px;color:var(--pink);display:block;
+}
+.stat-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.about-text p{font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:20px;}
+.about-text p strong{color:var(--white);}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;}
+.atag{
+  border:1px solid var(--border);
+  padding:8px 16px;border-radius:2px;
+  font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);
+  transition:all .2s;
+}
+.atag:hover{border-color:var(--pink);color:var(--pink);}
+
+/* MENU */
+#menu{border-top:1px solid var(--border);}
+.menu-tabs{
+  display:flex;gap:0;
+  border:1px solid var(--border);
+  border-radius:2px;overflow:hidden;
+  margin-bottom:48px;
+  flex-wrap:wrap;
+}
+.mtab{
+  flex:1;min-width:100px;
+  padding:14px 20px;
+  background:var(--black);
+  border:none;color:var(--muted);
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;
+  border-right:1px solid var(--border);
+}
+.mtab:last-child{border-right:none;}
+.mtab.active{background:var(--pink);color:#fff;}
+.mtab:not(.active):hover{background:var(--gray);color:var(--white);}
+
+.menu-panel{display:none;}
+.menu-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border);}
+
+.menu-card{
+  background:var(--black);
+  padding:28px;
+  transition:background .25s;
+  position:relative;overflow:hidden;
+  cursor:pointer;
+}
+.menu-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:var(--pink);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.menu-card:hover{background:#0d0d0d;}
+.menu-card:hover::before{transform:scaleX(1);}
+
+.card-emoji{font-size:32px;margin-bottom:14px;display:block;}
+.card-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:1px;
+  color:var(--white);margin-bottom:8px;
+}
+.card-desc{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.card-prices{display:flex;gap:12px;flex-wrap:wrap;}
+.price-tag{
+  background:var(--pink-dim);
+  border:1px solid rgba(233,30,140,.3);
+  padding:6px 12px;border-radius:2px;
+  font-size:12px;color:var(--pink);font-weight:600;
+}
+.price-tag.nature::before{content:'Nature · ';}
+.price-tag.fromage::before{content:'Fromage · ';}
+.price-simple{font-size:20px;font-family:'Bebas Neue',sans-serif;color:var(--pink);}
+.price-unit{font-size:11px;color:var(--muted);}
+
+/* BIG NAAN SPECIAL */
+.bignaan-banner{
+  grid-column:1/-1;
+  background:linear-gradient(135deg,#12001a,#1a0012);
+  border:1px solid rgba(233,30,140,.4);
+  padding:32px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:20px;
+}
+.bignaan-left h3{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:48px;color:var(--pink);letter-spacing:2px;
+}
+.bignaan-left p{font-size:13px;color:var(--muted);margin-top:4px;}
+.bignaan-prices{display:flex;gap:16px;}
+.bn-price{text-align:center;}
+.bn-price .size{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.bn-price .amt{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);}
+.bn-price .unit{font-size:11px;color:var(--pink);}
+
+/* SIZES section for tacos */
+.sizes-banner{
+  grid-column:1/-1;
+  background:var(--gray);
+  border:1px solid var(--border);
+  padding:24px 32px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.sizes-banner .s-title{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);letter-spacing:1px;flex-shrink:0;}
+.size-pill{
+  display:flex;flex-direction:column;align-items:center;
+  background:var(--pink-dim);border:1px solid rgba(233,30,140,.3);
+  border-radius:2px;padding:10px 20px;
+}
+.size-pill .sl{font-size:14px;font-weight:700;color:var(--white);}
+.size-pill .sp{font-size:18px;font-family:'Bebas Neue',sans-serif;color:var(--pink);}
+.size-pill .sv{font-size:10px;color:var(--muted);}
+.sizes-note{font-size:12px;color:var(--muted);margin-left:auto;}
+
+/* SIGNATURES HEADER */
+.sig-header{
+  grid-column:1/-1;
+  padding:20px 0 8px;
+  border-top:1px solid var(--border);
+  margin-top:8px;
+}
+.sig-header h3{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:36px;letter-spacing:3px;
+  color:var(--white);
+}
+.sig-header h3 span{color:var(--pink);}
+
+/* LOCATIONS */
+#locations{border-top:1px solid var(--border);}
+.locations-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.loc-card{
+  background:var(--black);
+  padding:40px 32px;
+  transition:background .25s;
+  position:relative;
+}
+.loc-card:hover{background:#0a0a0a;}
+.loc-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:80px;color:var(--pink-dim);
+  position:absolute;top:16px;right:20px;
+  line-height:1;pointer-events:none;
+  -webkit-text-stroke:1px rgba(233,30,140,.2);
+  color:transparent;
+}
+.loc-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;letter-spacing:2px;
+  color:var(--pink);margin-bottom:20px;
+}
+.loc-detail{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+.loc-icon{font-size:14px;flex-shrink:0;margin-top:2px;}
+.loc-info{font-size:13px;color:var(--muted);line-height:1.6;}
+.loc-info strong{color:var(--white);font-size:14px;display:block;}
+.loc-phone{
+  display:block;font-size:13px;color:var(--muted);
+  text-decoration:none;transition:color .2s;
+}
+.loc-phone:hover{color:var(--pink);}
+.loc-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:24px;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--pink);text-decoration:none;
+  border-bottom:1px solid rgba(233,30,140,.3);
+  padding-bottom:4px;
+  transition:all .2s;
+}
+.loc-btn:hover{color:var(--pink2);border-color:var(--pink2);}
+
+/* HOURS BADGE */
+.hours-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:20px;
+  background:var(--pink-dim);
+  border:1px solid rgba(233,30,140,.3);
+  border-radius:2px;padding:8px 14px;
+  font-size:12px;color:var(--pink);
+}
+.h-dot{width:8px;height:8px;border-radius:50%;background:var(--green,#22c55e);flex-shrink:0;}
+
+/* REVIEWS */
+#reviews{border-top:1px solid var(--border);}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+.review-card{
+  background:var(--black);
+  padding:32px;
+  transition:background .25s;
+}
+.review-card:hover{background:#0a0a0a;}
+.review-stars{color:var(--pink);font-size:16px;margin-bottom:16px;letter-spacing:2px;}
+.review-text{
+  font-size:14px;color:var(--muted);
+  line-height:1.8;font-style:italic;
+  margin-bottom:20px;
+  position:relative;
+}
+.review-text::before{
+  content:'"';
+  font-family:'Playfair Display',serif;
+  font-size:60px;color:var(--pink-dim);
+  position:absolute;top:-20px;left:-8px;
+  line-height:1;pointer-events:none;
+}
+.review-author{display:flex;align-items:center;gap:12px;}
+.review-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--pink-dim);border:1px solid rgba(233,30,140,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.review-name{font-size:14px;font-weight:500;color:var(--white);}
+.review-date{font-size:11px;color:var(--muted);}
+.review-source{font-size:10px;color:var(--pink);letter-spacing:1px;text-transform:uppercase;}
+
+/* CTA SECTION */
+#cta{
+  border-top:1px solid var(--border);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(233,30,140,.1), transparent 70%);
+  pointer-events:none;
+}
+#cta .section-title{font-size:clamp(48px,8vw,100px);}
+.cta-phones{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:16px;
+  margin-top:32px;margin-bottom:40px;
+}
+.phone-btn{
+  display:flex;align-items:center;gap:10px;
+  background:var(--gray);border:1px solid var(--border);
+  padding:14px 24px;border-radius:2px;
+  text-decoration:none;transition:all .25s;
+}
+.phone-btn:hover{border-color:var(--pink);}
+.phone-btn .pb-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.phone-btn .pb-num{font-size:15px;color:var(--white);font-weight:500;}
+
+/* WHATSAPP */
+#wa{
+  position:fixed;bottom:30px;right:30px;
+  width:56px;height:56px;background:#25D366;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:26px;z-index:980;text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,.35);
+  animation:waPulse 2.5s infinite;
+}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.35)}50%{box-shadow:0 4px 40px rgba(37,211,102,.6)}}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:40px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:var(--white);}
+.footer-logo span{color:var(--pink);}
+.footer-copy{font-size:12px;color:var(--muted);}
+.footer-ig a{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:1px;transition:color .2s;}
+.footer-ig a:hover{color:var(--pink);}
+
+/* OPEN STATUS */
+#open-status{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;margin-top:8px;
+}
+.open-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:dotPulse 2s infinite;}
+.closed-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+
+/* MOBILE NAV */
+#mobile-menu{
+  display:none;
+  position:fixed;inset:0;z-index:985;
+  background:rgba(6,6,6,.98);
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:32px;
+}
+#mobile-menu.open{display:flex;}
+#mobile-menu a{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:42px;letter-spacing:3px;
+  color:var(--white);text-decoration:none;
+  transition:color .2s;
+}
+#mobile-menu a:hover{color:var(--pink);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--white);font-size:28px;cursor:pointer;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:18px 24px;}
+  nav.stuck{padding:12px 24px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  #hero{padding:0 24px;}
+  .hero-badge{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-img-box{height:300px;}
+  .locations-grid{grid-template-columns:1fr;}
+  .section{padding:70px 24px;}
+  footer{padding:30px 24px;}
+}
+@media(max-width:600px){
+  .menu-tabs{overflow-x:auto;}
+  .mtab{min-width:80px;font-size:10px;padding:12px 14px;}
+  .bignaan-banner{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <button class="mob-close" onclick="closeMob()">✕</button>
+  <a href="#about" onclick="closeMob()">À Propos</a>
+  <a href="#menu" onclick="closeMob()">Menu</a>
+  <a href="#locations" onclick="closeMob()">Nos Adresses</a>
+  <a href="#reviews" onclick="closeMob()">Avis</a>
+  <a href="#cta" onclick="closeMob()">Commander</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">NAAN <span>·</span> Class'Burger</div>
+  <div class="nav-links">
+    <a href="#about">À Propos</a>
+    <a href="#menu">Menu</a>
+    <a href="#locations">Adresses</a>
+    <a href="#reviews">Avis</a>
+    <a href="#cta" class="nav-cta">Commander</a>
+  </div>
+  <div class="hamburger" onclick="document.getElementById('mobile-menu').classList.add('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-line"></div>
+  <div class="hero-line2"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Naan · Tacos · Burger · Algiers</div>
+    <h1 class="hero-title">
+      <span class="outline">THE</span><br>
+      <span class="pink">BEST</span><br>
+      <span>FAST FOOD</span>
+    </h1>
+    <p class="hero-sub">
+      <strong>Naan by Class'Burger</strong> — la référence du fast food premium à Alger.
+      Naans, Tacos et Burgers d'exception, dans 3 adresses à Kouba, Bananier &amp; Chéraga.
+    </p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Voir le Menu</a>
+      <a href="#locations" class="btn-ghost">Nos Adresses</a>
+    </div>
+    <div id="open-status" style="margin-top:20px"></div>
+  </div>
+
+  <div class="hero-badge">
+    <div class="badge-inner">
+      <span>Fast Food</span>
+      <strong>N°1</strong>
+      <span>Algiers</span>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">NAAN <span>✦</span></span>
+    <span class="marquee-item">TACOS <span>✦</span></span>
+    <span class="marquee-item">BURGER <span>✦</span></span>
+    <span class="marquee-item pink">KOUBA <span>✦</span></span>
+    <span class="marquee-item">BANANIER <span>✦</span></span>
+    <span class="marquee-item pink">CHÉRAGA <span>✦</span></span>
+    <span class="marquee-item">NOS SIGNATURES <span>✦</span></span>
+    <span class="marquee-item">HALAL <span>✦</span></span>
+    <span class="marquee-item">NAAN <span>✦</span></span>
+    <span class="marquee-item">TACOS <span>✦</span></span>
+    <span class="marquee-item">BURGER <span>✦</span></span>
+    <span class="marquee-item pink">KOUBA <span>✦</span></span>
+    <span class="marquee-item">BANANIER <span>✦</span></span>
+    <span class="marquee-item pink">CHÉRAGA <span>✦</span></span>
+    <span class="marquee-item">NOS SIGNATURES <span>✦</span></span>
+    <span class="marquee-item">HALAL <span>✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-img-box">
+        <div class="pink-corner"></div>
+        <div class="pink-corner-br"></div>
+        <div class="about-logo-display">NAAN</div>
+        <div class="about-logo-sub">by Class'Burger</div>
+      </div>
+      <div class="about-stats">
+        <div class="stat"><span class="stat-num" data-target="3">0</span><span class="stat-label">Adresses</span></div>
+        <div class="stat"><span class="stat-num" data-target="30">0</span><span class="stat-label">Produits au Menu</span></div>
+        <div class="stat"><span class="stat-num" data-target="4">0</span><span class="stat-label">Ouvert / Semaine</span></div>
+        <div class="stat"><span class="stat-num">★ 4.8</span><span class="stat-label">Note Google</span></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Notre Histoire</div>
+      <h2 class="section-title">Le Fast Food<br><span style="color:var(--pink)">Réinventé.</span></h2>
+      <p>Chez <strong>Naan by Class'Burger</strong>, nous avons créé une expérience fast food qui dépasse toutes les attentes. Chaque naan, chaque tacos, chaque burger est préparé avec des ingrédients de qualité supérieure.</p>
+      <p>De nos <strong>Signatures exclusives</strong> — Chef, Boursin, Suisse, Cordon, Délice, 3 Fromages — à nos burgers faits maison, chaque bouchée est une expérience inoubliable.</p>
+      <p>Retrouvez-nous dans <strong>3 adresses</strong> à travers Alger : Kouba, Bananier et Chéraga.</p>
+      <div class="about-tags">
+        <span class="atag">🌯 Naans</span>
+        <span class="atag">🌮 Tacos</span>
+        <span class="atag">🍔 Burgers</span>
+        <span class="atag">🍟 Frites</span>
+        <span class="atag">🥗 Salades</span>
+        <span class="atag">🍱 Bowls</span>
+        <span class="atag">✅ Halal</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="section" id="menu">
+  <div class="section-label">Ce Que Nous Servons</div>
+  <h2 class="section-title">Notre <span style="color:var(--pink)">Menu</span></h2>
+  <p style="color:var(--muted);font-size:14px;margin-bottom:40px;max-width:500px;">Tous nos produits sont préparés frais à la commande. Possibilité d'ajouter du fromage sur tous nos naans.</p>
+
+  <div class="menu-tabs">
+    <button class="mtab active" onclick="switchMenu('naan',this)">🌯 Naans</button>
+    <button class="mtab" onclick="switchMenu('tacos',this)">🌮 Tacos</button>
+    <button class="mtab" onclick="switchMenu('burger',this)">🍔 Burgers</button>
+    <button class="mtab" onclick="switchMenu('assiettes',this)">🍽️ Assiettes</button>
+    <button class="mtab" onclick="switchMenu('bowls',this)">🍱 Bowls & +</button>
+  </div>
+
+  <!-- NAANS -->
+  <div class="menu-panel active" id="panel-naan">
+    <div class="menu-card">
+      <span class="card-emoji">🌯</span>
+      <div class="card-name">Poulet Menthe</div>
+      <div class="card-desc">Escalope de poulet à la sauce à la menthe et au yaourt, crudités, frites.</div>
+      <div class="card-prices"><span class="price-tag nature">450 DA</span><span class="price-tag fromage">500 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">🌯</span>
+      <div class="card-name">Kebab</div>
+      <div class="card-desc">Cuisse de poulet grillée marinée aux épices chawarma, frites.</div>
+      <div class="card-prices"><span class="price-tag nature">450 DA</span><span class="price-tag fromage">500 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">🌯</span>
+      <div class="card-name">Tenders</div>
+      <div class="card-desc">Escalope de poulet panée, crudités, frites, sauce.</div>
+      <div class="card-prices"><span class="price-tag nature">450 DA</span><span class="price-tag fromage">500 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">🌯</span>
+      <div class="card-name">Oriental</div>
+      <div class="card-desc">Escalope de poulet marinée aux épices masala, oignons/poivrons cuits, crudités, frites, sauce.</div>
+      <div class="card-prices"><span class="price-tag nature">450 DA</span><span class="price-tag fromage">500 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">🌯</span>
+      <div class="card-name">Indien</div>
+      <div class="card-desc">Escalope de poulet marinée aux épices curry/curcuma, frites, crudités.</div>
+      <div class="card-prices"><span class="price-tag nature">450 DA</span><span class="price-tag fromage">500 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">🌯</span>
+      <div class="card-name">Mexicain</div>
+      <div class="card-desc">Escalope de poulet marinée aux épices tandoori, frites, crudités.</div>
+      <div class="card-prices"><span class="price-tag nature">450 DA</span><span class="price-tag fromage">500 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">🌯</span>
+      <div class="card-name">Viande Hachée</div>
+      <div class="card-desc">Viande hachée, crudités, frites, sauce.</div>
+      <div class="card-prices"><span class="price-tag nature">500 DA</span><span class="price-tag fromage">550 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">🌯</span>
+      <div class="card-name">Le DZ</div>
+      <div class="card-desc">Viande hachée, poivrons, oignons cuits, crudités, œuf, frites.</div>
+      <div class="card-prices"><span class="price-tag nature">550 DA</span><span class="price-tag fromage">600 DA</span></div>
+    </div>
+    <!-- SIGNATURES -->
+    <div class="sig-header"><h3>NOS <span>SIGNATURES</span></h3></div>
+    <div class="menu-card">
+      <span class="card-emoji">⭐</span>
+      <div class="card-name">Chef</div>
+      <div class="card-desc">Escalope de poulet, crudités, frites, champignons, crème fraîche.</div>
+      <div class="card-prices"><span class="price-tag nature">550 DA</span><span class="price-tag fromage">600 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">⭐</span>
+      <div class="card-name">Boursin</div>
+      <div class="card-desc">Escalope de poulet, crudités, frites, fromage ail et fines herbes.</div>
+      <div class="card-prices"><span class="price-tag nature">550 DA</span><span class="price-tag fromage">600 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">⭐</span>
+      <div class="card-name">Suisse</div>
+      <div class="card-desc">Escalope de poulet à la sauce fromagère, rôti de poulet, gruyère, crudités, frites.</div>
+      <div class="card-prices"><span class="price-tag nature">600 DA</span><span class="price-tag fromage">650 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">⭐</span>
+      <div class="card-name">Cordon</div>
+      <div class="card-desc">Escalope panée, rôti de poulet, gruyère, sauce fromagère, frites.</div>
+      <div class="card-prices"><span class="price-tag nature">600 DA</span><span class="price-tag fromage">650 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">⭐</span>
+      <div class="card-name">Délice</div>
+      <div class="card-desc">Viande hachée, rôti de poulet, œuf, crudités, fromage, sauce.</div>
+      <div class="card-prices"><span class="price-tag nature">650 DA</span><span class="price-tag fromage">700 DA</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-emoji">⭐</span>
+      <div class="card-name">3 Fromages</div>
+      <div class="card-desc">Escalope de poulet à la sauce fromagère, mélange de fromages, frites.</div>
+      <div class="card-prices"><span class="price-tag nature">650 DA</span><span class="price-tag fromage">700 DA</span></div>
+    </div>
+    <!-- BIG NAAN -->
+    <div class="bignaan-banner">
+      <div class="bignaan-left">
+        <h3>BIG NAAN</h3>
+        <p>2 Viandes classiques au choix · Pour viandes Signatures +50 à +200 DA</p>
+      </div>
+      <div class="bignaan-prices">
+        <div class="bn-price"><div class="size">Nature</div><div class="amt">750</div><div class="unit">DA</div></div>
+        <div class="bn-price"><div class="size">Fromage</div><div class="amt">800</div><div class="unit">DA</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TACOS -->
+  <div class="menu-panel" id="panel-tacos">
+    <div class="sizes-banner">
+      <div class="s-title">TAILLES TACOS</div>
+      <div class="size-pill"><span class="sl">M</span><span class="sp">600 DA</span><span class="sv">1 viande</span></div>
+      <div class="size-pill"><span class="sl">L</span><span class="sp">800 DA</span><span class="sv">2 viandes</span></div>
+      <div class="size-pill"><span class="sl">XL</span><span class="sp">1 000 DA</span><span class="sv">3 viandes</span></div>
+      <div class="sizes-note">Avec sauce gruyère maison · Option gratinage +150/200/250 DA</div>
+    </div>
+    <div class="menu-card"><span class="card-emoji">🌮</span><div class="card-name">Tenders</div><div class="card-desc">Escalope de poulet panée, frites, sauce fromagère.</div><div class="card-prices"><span class="price-simple">M/L/XL</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🌮</span><div class="card-name">Oriental</div><div class="card-desc">Escalope de poulet mariné aux épices masala, oignons/poivrons cuits, frites, sauce fromagère.</div><div class="card-prices"><span class="price-simple">M/L/XL</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🌮</span><div class="card-name">Poulet Menthe</div><div class="card-desc">Escalope de poulet à la sauce à la menthe et au yaourt, sauce fromagère, frites.</div><div class="card-prices"><span class="price-simple">M/L/XL</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🌮</span><div class="card-name">Le Kebab</div><div class="card-desc">Cuisse de poulet grillée marinée aux épices chawarma, sauce fromagère, frites.</div><div class="card-prices"><span class="price-simple">M/L/XL</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🌮</span><div class="card-name">L'Indien</div><div class="card-desc">Escalope de poulet mariné aux épices curry, frites, sauce fromagère.</div><div class="card-prices"><span class="price-simple">M/L/XL</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🌮</span><div class="card-name">Le Mexicain</div><div class="card-desc">Escalope de poulet mariné aux épices tandoori, frites, sauce fromagère.</div><div class="card-prices"><span class="price-simple">M/L/XL</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🌮</span><div class="card-name">Viande Hachée</div><div class="card-desc">Viande hachée, frites, sauce fromagère.</div><div class="card-prices"><span class="price-tag">650 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🌮</span><div class="card-name">Le DZ</div><div class="card-desc">Viande hachée, poivrons, crudités, œuf, sauce fromagère.</div><div class="card-prices"><span class="price-tag">700 DA</span></div></div>
+    <div class="sig-header"><h3>TACOS <span>SIGNATURES</span></h3></div>
+    <div class="menu-card"><span class="card-emoji">⭐</span><div class="card-name">Tacos Chef</div><div class="card-desc">Escalope de poulet, sauce fromagère, frites, champignons, crème fraîche.</div><div class="card-prices"><span class="price-tag">700 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">⭐</span><div class="card-name">Tacos Boursin</div><div class="card-desc">Escalope de poulet, sauce fromagère, frites, fromage ail et fines herbes.</div><div class="card-prices"><span class="price-tag">700 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">⭐</span><div class="card-name">Tacos Délice</div><div class="card-desc">Viande hachée, rôti de poulet, œuf, frites, sauce fromagère.</div><div class="card-prices"><span class="price-tag">800 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">⭐</span><div class="card-name">Tacos 3 Fromages</div><div class="card-desc">Escalope de poulet à la sauce fromagère, mélange de fromages, frites.</div><div class="card-prices"><span class="price-tag">800 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">⭐</span><div class="card-name">Tacos Cordon</div><div class="card-desc">Escalope panée, rôti de poulet, gruyère, sauce fromagère, frites.</div><div class="card-prices"><span class="price-tag">750 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">⭐</span><div class="card-name">Tacos Suisse</div><div class="card-desc">Escalope de poulet à la sauce fromagère, rôti de poulet, gruyère, frites.</div><div class="card-prices"><span class="price-tag">750 DA</span></div></div>
+  </div>
+
+  <!-- BURGERS -->
+  <div class="menu-panel" id="panel-burger">
+    <div class="menu-card"><span class="card-emoji">🍔</span><div class="card-name">Hamburger</div><div class="card-desc">1 steak 50g, crudités, sauce.</div><div class="card-prices"><span class="price-tag">250 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍔</span><div class="card-name">Chicken Burger</div><div class="card-desc">Poulet pané, crudités, sauce.</div><div class="card-prices"><span class="price-tag">250 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍔</span><div class="card-name">Cheese</div><div class="card-desc">Steak 50g, fromage, crudités, sauce.</div><div class="card-prices"><span class="price-tag">300 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍔</span><div class="card-name">Chicken Cheese</div><div class="card-desc">Poulet pané, crudités, fromage, sauce.</div><div class="card-prices"><span class="price-tag">300 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍔</span><div class="card-name">Double Cheese</div><div class="card-desc">2 steaks 50g, crudités, fromage, sauce.</div><div class="card-prices"><span class="price-tag">500 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🔥</span><div class="card-name">Le Spicy</div><div class="card-desc">Steak 150g, fromage, salade, tomates, sauce spicy.</div><div class="card-prices"><span class="price-tag">600 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🔥</span><div class="card-name">Spicy Chicken</div><div class="card-desc">2 tenders, fromage, salade, tomate, sauce spicy.</div><div class="card-prices"><span class="price-tag">600 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍔</span><div class="card-name">Big Cheese</div><div class="card-desc">2 steaks 75g, salade, tomates, cornichons, fromage, sauce burger.</div><div class="card-prices"><span class="price-tag">650 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍔</span><div class="card-name">Big Chicken</div><div class="card-desc">2 tenders, fromage, salade, tomate, sauce burger.</div><div class="card-prices"><span class="price-tag">650 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍔</span><div class="card-name">Le 3 Fromages</div><div class="card-desc">Steak 100g, slice, gruyère, camembert, salade, tomate, oignon, sauce mayonnaise.</div><div class="card-prices"><span class="price-tag">700 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍔</span><div class="card-name">Le DZ</div><div class="card-desc">Steak 100g, fromage, salade, tomate, oignon, poivron, œuf, sauce algérienne.</div><div class="card-prices"><span class="price-tag">500 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍔</span><div class="card-name">Le Mushroom</div><div class="card-desc">Steak 100g, fromage, salade, tomate, oignon, sauce champignon.</div><div class="card-prices"><span class="price-tag">550 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍔</span><div class="card-name">Le Délice</div><div class="card-desc">Steak 100g, œuf, rôti de poulet, fromage, salade, tomate, oignon, sauce.</div><div class="card-prices"><span class="price-tag">600 DA</span></div></div>
+    <div class="bignaan-banner">
+      <div class="bignaan-left"><h3>MENU K/DZ</h3><p>Cheese ou Chicken ou 2 Tenders · Petite frites + Jus + Jouet · 1 produit au choix</p></div>
+      <div class="bignaan-prices"><div class="bn-price"><div class="size">Menu</div><div class="amt">500</div><div class="unit">DA</div></div></div>
+    </div>
+  </div>
+
+  <!-- ASSIETTES -->
+  <div class="menu-panel" id="panel-assiettes">
+    <div class="menu-card"><span class="card-emoji">🍽️</span><div class="card-name">Assiette Simple</div><div class="card-desc">Viande au choix, salade composée, frites. Pour viandes Signatures +50 à +200 DA.</div><div class="card-prices"><span class="price-tag">790 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍽️</span><div class="card-name">Assiette Double</div><div class="card-desc">2 viandes au choix, salade composée, frites. Pour viandes Signatures +50 à +200 DA.</div><div class="card-prices"><span class="price-tag">990 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🥗</span><div class="card-name">Salade Crispy</div><div class="card-desc">Salade, tomate, oignon, maïs, poulet crispy, gruyère, sauce salade.</div><div class="card-prices"><span class="price-tag">600 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🥗</span><div class="card-name">Salade Fromage</div><div class="card-desc">Salade, tomate, oignon, maïs, camembert, gruyère, sauce salade.</div><div class="card-prices"><span class="price-tag">600 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍟</span><div class="card-name">Frites Simple</div><div class="card-desc">Frites nature.</div><div class="card-prices"><span class="price-tag">200 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍟</span><div class="card-name">Frites Gratiné</div><div class="card-desc">Frites gratiné.</div><div class="card-prices"><span class="price-tag">350 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍟</span><div class="card-name">Frites Sauce Fromage</div><div class="card-desc">Frites sauce fromagère.</div><div class="card-prices"><span class="price-tag">350 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍟</span><div class="card-name">Frites Fromage & Gratiné</div><div class="card-desc">Frites fromage et gratiné.</div><div class="card-prices"><span class="price-tag">450 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍗</span><div class="card-name">Tenders — 1 pièce</div><div class="card-desc">Escalope de poulet panée.</div><div class="card-prices"><span class="price-tag">150 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍗</span><div class="card-name">Tenders — 3 pièces</div><div class="card-desc">Escalopes de poulet panées.</div><div class="card-prices"><span class="price-tag">400 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍗</span><div class="card-name">Tenders — 5 pièces</div><div class="card-desc">Escalopes de poulet panées.</div><div class="card-prices"><span class="price-tag">650 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍗</span><div class="card-name">Tenders — 8 pièces</div><div class="card-desc">Escalopes de poulet panées.</div><div class="card-prices"><span class="price-tag">900 DA</span></div></div>
+  </div>
+
+  <!-- BOWLS -->
+  <div class="menu-panel" id="panel-bowls">
+    <div class="menu-card"><span class="card-emoji">🍱</span><div class="card-name">Bowl M</div><div class="card-desc">La base : frites ou riz, sauce gruyère, gratinée. Choix de viande.</div><div class="card-prices"><span class="price-tag">650 DA</span></div></div>
+    <div class="menu-card"><span class="card-emoji">🍱</span><div class="card-name">Bowl L</div><div class="card-desc">La base : frites ou riz, sauce gruyère, gratinée. Choix de viande. Nouveau dosage.</div><div class="card-prices"><span class="price-tag">850 DA</span></div></div>
+    <div class="bignaan-banner">
+      <div class="bignaan-left"><h3>CRISPY CROUSTY</h3><p>Nouveau · Riz basmati, tenders, sauce blanche maison, oignons frits</p></div>
+      <div class="bignaan-prices">
+        <div class="bn-price"><div class="size">Sweet</div><div class="amt">690</div><div class="unit">DA</div></div>
+        <div class="bn-price"><div class="size">Spicy</div><div class="amt">690</div><div class="unit">DA</div></div>
+        <div class="bn-price"><div class="size">Mexicain</div><div class="amt">790</div><div class="unit">DA</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOCATIONS -->
+<div class="section" id="locations">
+  <div class="section-label">Où Nous Trouver</div>
+  <h2 class="section-title">Nos <span style="color:var(--pink)">Adresses</span></h2>
+  <p style="color:var(--muted);font-size:14px;margin-bottom:48px;max-width:500px;">Ouvert tous les jours · 11h–16h / 18h–23h</p>
+  <div class="locations-grid">
+    <div class="loc-card">
+      <div class="loc-num">01</div>
+      <div class="loc-name">Kouba</div>
+      <div class="loc-detail"><span class="loc-icon">📍</span><div class="loc-info"><strong>Kouba, Alger</strong>Adresse principale</div></div>
+      <div class="loc-detail">
+        <span class="loc-icon">📞</span>
+        <div class="loc-info">
+          <a class="loc-phone" href="tel:0561145067">0561 14 50 67</a>
+          <a class="loc-phone" href="tel:0797519035">0797 51 90 35</a>
+        </div>
+      </div>
+      <div class="loc-detail"><span class="loc-icon">🕐</span><div class="loc-info"><strong>11h–16h / 18h–23h</strong>Tous les jours</div></div>
+      <div id="open-kouba" class="hours-badge"></div>
+      <a href="https://maps.apple/p/XNWU~6e4ugehHG" target="_blank" class="loc-btn">Itinéraire →</a>
+    </div>
+    <div class="loc-card">
+      <div class="loc-num">02</div>
+      <div class="loc-name">Bananier</div>
+      <div class="loc-detail"><span class="loc-icon">📍</span><div class="loc-info"><strong>Bananier, Alger</strong>Deuxième adresse</div></div>
+      <div class="loc-detail">
+        <span class="loc-icon">📞</span>
+        <div class="loc-info">
+          <a class="loc-phone" href="tel:0541713154">0541 71 31 54</a>
+          <a class="loc-phone" href="tel:0781218979">0781 21 89 79</a>
+        </div>
+      </div>
+      <div class="loc-detail"><span class="loc-icon">🕐</span><div class="loc-info"><strong>11h–16h / 18h–23h</strong>Tous les jours</div></div>
+      <div class="hours-badge" id="open-bananier"></div>
+      <a href="https://maps.apple/p/VDt0fXwEMLA5kd" target="_blank" class="loc-btn">Itinéraire →</a>
+    </div>
+    <div class="loc-card">
+      <div class="loc-num">03</div>
+      <div class="loc-name">Chéraga</div>
+      <div class="loc-detail"><span class="loc-icon">📍</span><div class="loc-info"><strong>Chéraga, Alger</strong>Troisième adresse</div></div>
+      <div class="loc-detail">
+        <span class="loc-icon">📞</span>
+        <div class="loc-info"><a class="loc-phone" href="tel:0556533820">0556 53 38 20</a></div>
+      </div>
+      <div class="loc-detail"><span class="loc-icon">🕐</span><div class="loc-info"><strong>11h–16h / 18h–23h</strong>Tous les jours</div></div>
+      <div class="hours-badge" id="open-cheraga"></div>
+      <a href="https://maps.google.com/maps?q=Cheraga+Algiers" target="_blank" class="loc-btn">Itinéraire →</a>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="section" id="reviews">
+  <div class="section-label">Ce Qu'ils Disent</div>
+  <h2 class="section-title">Avis <span style="color:var(--pink)">Clients</span></h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Le meilleur naan d'Alger, sans aucun doute. Le Boursin Signature est incroyable — la sauce fromagère et le poulet sont parfaitement équilibrés. On revient chaque semaine !</div>
+      <div class="review-author"><div class="review-avatar">👨</div><div><div class="review-name">Karim B.</div><div class="review-date">Il y a 1 semaine</div><div class="review-source">Google</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">J'habite à côté de Kouba et je commande au moins 2 fois par semaine. Le tacos XL Chef est mon péché mignon. Livraison rapide et toujours chaud. 10/10.</div>
+      <div class="review-author"><div class="review-avatar">👩</div><div><div class="review-name">Yasmine D.</div><div class="review-date">Il y a 2 semaines</div><div class="review-source">Google</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Le Big Naan vaut vraiment le coup — deux viandes et c'est généreux. Les frites sont croustillantes, la sauce maison est top. Adresse Bananier parfaite pour le quartier.</div>
+      <div class="review-author"><div class="review-avatar">👨</div><div><div class="review-name">Amine K.</div><div class="review-date">Il y a 3 semaines</div><div class="review-source">Google</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Le Crispy Crousty nouveau est une révélation. Riz basmati + tenders + sauce blanche maison — c'est un niveau au-dessus de tout ce qu'on trouve à Alger. Bravo l'équipe !</div>
+      <div class="review-author"><div class="review-avatar">👩</div><div><div class="review-name">Sara M.</div><div class="review-date">Il y a 1 mois</div><div class="review-source">Google</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Naan by Class'Burger c'est la référence. Le Spicy Burger avec le Big Cheese — combo imbattable. Chéraga nous a enfin un fast food digne de ce nom.</div>
+      <div class="review-author"><div class="review-avatar">👨</div><div><div class="review-name">Ramzi T.</div><div class="review-date">Il y a 1 mois</div><div class="review-source">Google</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Le Menu K/DZ pour mes enfants est parfait — burger, frites, jus et jouet pour 500 DA. Et moi je prends le Tacos 3 Fromages. On repart toujours satisfaits !</div>
+      <div class="review-author"><div class="review-avatar">👩</div><div><div class="review-name">Nadia L.</div><div class="review-date">Il y a 5 semaines</div><div class="review-source">Google</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="section" id="cta">
+  <div class="cta-bg"></div>
+  <div class="section-label">Commander Maintenant</div>
+  <h2 class="section-title" style="position:relative;z-index:2">APPELEZ<br><span style="color:var(--pink)">DIRECTEMENT</span></h2>
+  <p style="color:var(--muted);font-size:15px;margin-top:16px;max-width:480px;margin-inline:auto;position:relative;z-index:2;">Appelez votre adresse la plus proche ou commandez via fast.algerie sur les plateformes de livraison.</p>
+  <div class="cta-phones">
+    <a href="tel:0561145067" class="phone-btn"><span>📍</span><div><div class="pb-label">Kouba</div><div class="pb-num">0561 14 50 67</div></div></a>
+    <a href="tel:0541713154" class="phone-btn"><span>📍</span><div><div class="pb-label">Bananier</div><div class="pb-num">0541 71 31 54</div></div></a>
+    <a href="tel:0556533820" class="phone-btn"><span>📍</span><div><div class="pb-label">Chéraga</div><div class="pb-num">0556 53 38 20</div></div></a>
+  </div>
+  <div style="margin-top:8px;position:relative;z-index:2;">
+    <p style="font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Aussi disponible sur</p>
+    <span style="background:var(--pink-dim);border:1px solid rgba(233,30,140,.3);padding:10px 20px;border-radius:2px;font-size:13px;color:var(--pink);letter-spacing:2px;text-transform:uppercase;">🛵 fast.algerie</span>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a id="wa" href="https://wa.me/213561145067?text=Bonjour%2C%20je%20souhaite%20commander" target="_blank">💬</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">NAAN <span>·</span> Class'Burger</div>
+  <div class="footer-copy">© 2025 Naan by Class'Burger · Alger · Tous droits réservés</div>
+  <div class="footer-ig"><a href="https://www.instagram.com/naan.alger" target="_blank">📸 @naan.alger</a></div>
+</footer>
+
+<script>
+// SCROLL
+window.addEventListener('scroll', ()=>{
+  const pct = (window.scrollY/(document.documentElement.scrollHeight-window.innerHeight))*100;
+  document.getElementById('prog').style.width = pct+'%';
+  document.getElementById('nav').classList.toggle('stuck', window.scrollY>80);
+});
+
+// SCROLL ANIMATIONS
+const obs = new IntersectionObserver(e=>e.forEach(x=>{ if(x.isIntersecting) x.target.classList.add('visible'); }),{threshold:.08});
+document.querySelectorAll('.section').forEach(s=>obs.observe(s));
+
+// MENU TABS
+function switchMenu(name, btn) {
+  document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// MOBILE
+function closeMob(){ document.getElementById('mobile-menu').classList.remove('open'); }
+
+// OPEN/CLOSED STATUS
+function getStatus() {
+  const now = new Date();
+  const h = now.getHours() + now.getMinutes()/60;
+  const isOpen = (h>=11 && h<16) || (h>=18 && h<23);
+  return isOpen;
+}
+function renderStatus(id) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  const open = getStatus();
+  el.innerHTML = open
+    ? '<div class="open-dot"></div><span style="color:#22c55e;font-size:12px;">Ouvert maintenant</span>'
+    : '<div class="closed-dot"></div><span style="color:#ef4444;font-size:12px;">Fermé · Ouvre à 11h</span>';
+}
+['open-status','open-kouba','open-bananier','open-cheraga'].forEach(renderStatus);
+
+// COUNTERS
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.querySelectorAll('.stat-num[data-target]').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        let start = Date.now();
+        const dur = 1500;
+        const tick = () => {
+          const p = Math.min((Date.now()-start)/dur,1);
+          const ease = 1-Math.pow(1-p,3);
+          el.textContent = Math.floor(ease*target);
+          if(p<1) requestAnimationFrame(tick);
+          else el.textContent = target;
+        };
+        tick();
+      });
+    }
+  });
+},{threshold:.3});
+document.querySelector('.about-stats') && cObs.observe(document.querySelector('.about-stats'));
+</script>
+</body>
+</html>
